@@ -1,4 +1,4 @@
-import * as XLSX from 'xlsx';
+﻿import * as XLSX from 'xlsx';
 
 const DEMO_COMPANIES = [
   'PT Nusantara Konstruksi Demo',
@@ -65,6 +65,7 @@ function dateToExcelSerial(d: Date): number {
 /** Generate a 100% synthetic Excel File object for live portfolio demo mode. */
 export function buildSyntheticDemoExcelFile(): File {
   const rows: Record<string, string | number>[] = [];
+  let rowNo = 1;
   let rowId = 10001;
 
   const baseStartMs = Date.UTC(2025, 1, 10, 8, 30); // Feb 2025
@@ -89,6 +90,7 @@ export function buildSyntheticDemoExcelFile(): File {
       tsMs: number
     ) => {
       rows.push({
+        No: rowNo++,
         ID: rowId++,
         'ID Vendor': idVendor,
         'Nama Perusahaan': name,
@@ -207,6 +209,7 @@ export function buildSyntheticDemoExcelFile(): File {
       tsMs: number
     ) => {
       rows.push({
+        No: rowNo++,
         ID: rowId++,
         'ID Vendor': idVendor,
         'Nama Perusahaan': name,
